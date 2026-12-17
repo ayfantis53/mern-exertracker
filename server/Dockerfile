@@ -6,9 +6,11 @@
 #   ___) |  __/ |   \ V /  __/ |   
 #  |____/ \___|_|    \_/ \___|_|                              
 #
+#
 # SERVER
 #
 # https://github.com/ayfantis53/mern-exertracker/blob/master/server/Dockerfile
+
 
 ############################################################################################
 # Node Building Layer

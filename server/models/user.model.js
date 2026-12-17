@@ -2,9 +2,11 @@
 import mongoose from "mongoose";
 
 
-/** -------------------------------------------------------------------------------------------
- *  All Users schema for Mongo
- ** ----------------------------------------------------------------------------------------- */
+/**
+ * * Represents a User in the application.
+ * @typedef {Object} userSchema
+ * @property {string} username - Display name shown in the UI.
+ */
 
 // assign the Mongoose Schema constructor function.
 const newSchema = mongoose.Schema;
@@ -19,10 +21,10 @@ const userSchema = newSchema({
         minlength:  3,
     },
 }, {
-    timestamps: true,
+    timestamps: true,       // Automatically add 'createdAt' and 'updatedAt' fields.
 });
 
-// create a model using schema definition.
+// Compile the schema into a Model (creates/uses the 'users' collection in MongoDB).
 const User = mongoose.model('User', userSchema);
 
 

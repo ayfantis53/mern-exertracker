@@ -2,30 +2,35 @@
 import Exercise from '../models/exercise.model.js';
 
 
-/* @DESC   get all existing exercises ---------------------------------------------------------------------
-*  @ROUTE  GET /exercises/
-*  @ACCESS private  
-*---------------------------------------------------------------------------------------------------------*/
+/** --------------------------------------------------------------------------
+ * @route   GET /exercises/
+ * @desc    Get all existing exercises.
+ * @access  Private 
+ * -------------------------------------------------------------------------- */
 export const getExercises = (req, res) => {
     Exercise.find()
             .then(exercises => res.json(exercises))
             .catch(err => res.status(400).json('Error: ' + err));
 };
 
-/* @DESC   find an exercise -------------------------------------------------------------------------------
-*  @ROUTE  GET /exercises/:id/
-*  @ACCESS private  
-*---------------------------------------------------------------------------------------------------------*/
+
+/** --------------------------------------------------------------------------
+ * @route   GET /exercises/:id/
+ * @desc    Find an exercise.
+ * @access  Private 
+ * -------------------------------------------------------------------------- */
 export const findExercise = (req, res) => {
     Exercise.findById(req.params.id)
             .then(exercise => res.json(exercise))
             .catch(err => res.status(400).json('Error: ' + err));
 };
 
-/* @DESC   Create a new exercise --------------------------------------------------------------------------
-*  @ROUTE  POST /exercises/add/
-*  @ACCESS private  
-*---------------------------------------------------------------------------------------------------------*/
+
+/** --------------------------------------------------------------------------
+ * @route   POST /exercises/add/
+ * @desc    Create a new exercise.
+ * @access  Private 
+ * -------------------------------------------------------------------------- */
 export const addExercises = (req, res) => {
     const username    = req.body.username;
     const description = req.body.description;
@@ -39,10 +44,12 @@ export const addExercises = (req, res) => {
                .catch(err => res.status(400).json('Error: ' + err));
 };
 
-/* @DESC   update an exercise -----------------------------------------------------------------------------
-*  @ROUTE  PUT /exercises/update/:id/
-*  @ACCESS private  
-*---------------------------------------------------------------------------------------------------------*/
+
+/** --------------------------------------------------------------------------
+ * @route   PUT /exercises/update/:id/
+ * @desc    Update an exercise.
+ * @access  Private 
+ * -------------------------------------------------------------------------- */
 export const updateExercise = (req, res) => {
     Exercise.findById(req.params.id).then(exercise => {
         exercise.username    = req.body.username;
@@ -57,10 +64,12 @@ export const updateExercise = (req, res) => {
     .catch(err => res.status(400).json('Error: ' + err));
 };
 
-/* @DESC   delete an exercise -----------------------------------------------------------------------------
-*  @ROUTE  DELETE /exercises/:id/
-*  @ACCESS private  
-*---------------------------------------------------------------------------------------------------------*/
+
+/** --------------------------------------------------------------------------
+ * @route   DELETE /exercises/:id/
+ * @desc    Delete an exercise.
+ * @access  Private 
+ * -------------------------------------------------------------------------- */
 export const deleteExercise = (req, res) => {
     Exercise.findByIdAndDelete(req.params.id)
             .then(() => res.json('Exercise Deleted!'))

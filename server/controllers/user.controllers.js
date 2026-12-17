@@ -2,20 +2,23 @@
 import User from '../models/user.model.js';
 
 
-/* @DESC   get all existing Users -------------------------------------------------------------------------
-*  @ROUTE  GET /users/
-*  @ACCESS private  
-*---------------------------------------------------------------------------------------------------------*/
+/** --------------------------------------------------------------------------
+ * @route   GET /users/
+ * @desc    Get all existing Users.
+ * @access  Private 
+ * -------------------------------------------------------------------------- */
 export const getUsers = (req, res) => {
     User.find()
         .then(users => res.json(users))
         .catch(err => res.status(400).json('Error: ' + err));
 };
 
-/* @DESC   Create a new user ------------------------------------------------------------------------------
-*  @ROUTE  POST /users/add/
-*  @ACCESS private  
-*---------------------------------------------------------------------------------------------------------*/
+
+/** --------------------------------------------------------------------------
+ * @route   POST /users/add/
+ * @desc    Create a new user.
+ * @access  Private 
+ * -------------------------------------------------------------------------- */
 export const addUsers = (req, res) => {
     const username = req.body.username;
     const newUser  = new User({ username });

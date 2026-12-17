@@ -2,9 +2,14 @@
 import mongoose from "mongoose";
 
 
-/** -------------------------------------------------------------------------------------------
- *  All Exercises schema for Mongo
- ** ----------------------------------------------------------------------------------------- */
+/**
+ * Represents a single exercise entry created by a user.
+ * @typedef {Object} goalSchema
+ * @property {string} username    - The unique ID or username of the user who created the exercise.
+ * @property {string} description - The descriptive text or content of the entry.
+ * @property {string} duration    - The duration the exercise will happen.
+ * @property {string} date        - The date of the entry.
+ */
 
 // assign the Mongoose Schema constructor function.
 const newSchema = mongoose.Schema;
@@ -16,10 +21,10 @@ const exerciseSchema = newSchema({
     duration:    { type: Number, required: true },
     date:        { type: Date,   required: true },
 }, {
-    timestamps: true,
+    timestamps: true,       // Automatically add 'createdAt' and 'updatedAt' fields.
 });
 
-// create a model using schema definition.
+// Compile the schema into a Model (creates/uses the 'exercises' collection in MongoDB).
 const Exercise = mongoose.model('Exercise', exerciseSchema);
 
 

@@ -6,9 +6,11 @@
 #  | |___| | |  __/ | | | |_ 
 #   \____|_|_|\___|_| |_|\__|                            
 #
+#
 # CLIENT
 #
 # https://github.com/ayfantis53/mern-exertracker/blob/master/client/Dockerfile
+
 
 ############################################################################################
 # Node Building Layer

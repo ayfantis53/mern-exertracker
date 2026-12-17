@@ -6,26 +6,29 @@ import { BrowserRouter as Router, Routes, Route } from 'react-router';
 import * as Comp from './components/__index';   
 
 
-/** ----------------------------------------------------------------------------------------
-* 
-* @returns Main Component of web app
-* ----------------------------------------------------------------------------------------*/
+/**
+ * Root Application Component
+ * Configures client-side routing, global layout structure, and toast notifications.
+ */
 function App() {
-
-  // html page.
   return (
-    <Router>
-      <div className="container">
-        <Comp.Navbar/>
-        <br />
-          <Routes>
-              <Route path='/'         element={ <Comp.ExercisesList/>  }/>
-              <Route path='/edit/:id' element={ <Comp.EditExercise/>   }/>
-              <Route path='/create'   element={ <Comp.CreateExercise/> }/>
-              <Route path='/user'     element={ <Comp.CreateUser/>     }/>
-          </Routes>
-      </div>
-    </Router>
+    <>
+      {/* Enable client-side routing across the application */}
+      <Router>
+        <div className="container">
+          <Comp.Navbar/>
+          <br />
+
+          {/* Route definitions mapping URL paths to page components */}
+            <Routes>
+                <Route path='/'         element={ <Comp.ExercisesList/>  }/>
+                <Route path='/edit/:id' element={ <Comp.EditExercise/>   }/>
+                <Route path='/create'   element={ <Comp.CreateExercise/> }/>
+                <Route path='/user'     element={ <Comp.CreateUser/>     }/>
+            </Routes>
+        </div>
+      </Router>
+    </>
   );
 }
 
