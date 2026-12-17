@@ -22,7 +22,7 @@ router.get('/',     getUsers);
 
 /**
  * @route   POST /api/users
- * @desc    Create a new User
+ * @desc    Create a new User.
  * @body    { title: String (required), description: String }
  */
 router.post('/add', addUsers);
