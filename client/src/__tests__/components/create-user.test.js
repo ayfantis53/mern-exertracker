@@ -1,5 +1,5 @@
 // npm installs
-import axios     from 'axios';
+import axios from 'axios';
 import userEvent from '@testing-library/user-event';
 import { render, screen, fireEvent } from '@testing-library/react';
 
@@ -13,9 +13,9 @@ jest.mock('axios', () => ({
   post: jest.fn(),
 }));
 
-/** ----------------------------------------------------------------------------------------
- *  Validate CreateUser Component rendering
- * ---------------------------------------------------------------------------------------- */ 
+// ============================================================================
+// Validate CreateUser Component rendering.
+// ============================================================================ 
 describe('|--------------------- create-user.test.js render ---------------------|', () => {
     
   // -- Hook to render page before each test.
@@ -66,9 +66,9 @@ describe('|--------------------- create-user.test.js render --------------------
   });
 });
 
-/** ----------------------------------------------------------------------------------------
- *  Validate CreateUser Component functionality
- * ---------------------------------------------------------------------------------------- */
+// ============================================================================
+// Validate CreateUser Component functionality.
+// ============================================================================ 
 describe('|--------------------- create-user.test.js api ---------------------|', () => {
   
   // -- Hook to render page before each test.

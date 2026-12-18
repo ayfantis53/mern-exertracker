@@ -2,8 +2,8 @@
 import { useState, useEffect} from 'react';
 
 // npm installs
-import axios         from 'axios';
-import DatePicker    from 'react-datepicker';
+import axios from 'axios';
+import DatePicker from 'react-datepicker';
 import { useParams } from 'react-router';
 import 'react-datepicker/dist/react-datepicker.css';
 

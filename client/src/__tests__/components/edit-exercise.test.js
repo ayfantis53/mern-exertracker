@@ -1,5 +1,5 @@
 // npm installs
-import axios     from 'axios';
+import axios from 'axios';
 import userEvent from '@testing-library/user-event';
 import { act, render, screen, fireEvent } from '@testing-library/react';
 
@@ -13,9 +13,9 @@ jest.mock('axios', () => ({
   put: jest.fn(), 
 }));
 
-/** ----------------------------------------------------------------------------------------
- *  Validate EditExercise Component rendering
- * ---------------------------------------------------------------------------------------- */
+// ============================================================================
+// Validate EditExercise Component rendering.
+// ============================================================================ 
 describe('|--------------------- edit-exercise.test.js render ---------------------|', () => {
     
   // -- Hook to render page before each test.
@@ -80,9 +80,9 @@ describe('|--------------------- edit-exercise.test.js render ------------------
       });
 });
 
-/** ----------------------------------------------------------------------------------------
- *  Validate CreateUser Component functionality
- * ---------------------------------------------------------------------------------------- */
+// ============================================================================
+// Validate CreateUser Component functionality.
+// ============================================================================ 
 describe('|--------------------- edit-exercise.test.js api ---------------------|', () => {
 
   // -- Hook to render page before each test.
@@ -130,9 +130,11 @@ describe('|--------------------- edit-exercise.test.js api ---------------------
       // Make our mock axios call to check if we sent the right data.
       // undefined in route because there is supposed to be an id there.
       expect(axios.put).toHaveBeenCalledWith('/api/exercises/update/undefined',
-                                               { username:    '',
-                                                 description: 'Test', 
-                                                 duration:    "5",  
-                                                 date:        new Date('2025-01-01T07:00:00.000Z')});
+                                              { 
+                                                username:    '',
+                                                description: 'Test', 
+                                                duration:    "5",  
+                                                date:        new Date('2025-01-01T07:00:00.000Z')
+                                              });
   });
 });

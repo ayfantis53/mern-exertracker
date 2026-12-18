@@ -1,5 +1,5 @@
 // npm installs
-import { BrowserRouter  } from "react-router";
+import { BrowserRouter } from "react-router";
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 
@@ -7,9 +7,9 @@ import userEvent from '@testing-library/user-event';
 import { Navbar } from '../../components/__index.js';
 
 
-/** ----------------------------------------------------------------------------------------
- *  Validate NavBar Component functionality
- * ---------------------------------------------------------------------------------------- */ 
+// ============================================================================
+// Validate NavBar Component rendering.
+// ============================================================================ 
 describe('|--------------------- navbar.test.js render ---------------------|', () => {
 
     // -- Hook to render Navbar before each test.
@@ -52,16 +52,18 @@ describe('|--------------------- navbar.test.js render ---------------------|', 
     });
 });
 
-/** ----------------------------------------------------------------------------------------
- *  Validate NavBar Component functionality
- * ---------------------------------------------------------------------------------------- */ 
+// ============================================================================
+// Validate NavBar Component functionality.
+// ============================================================================  
 describe('|--------------------- navbar.test.js links ---------------------|', () => {
 
     // -- Hook to render Navbar before each test.
     beforeEach(() => {
-        render(<BrowserRouter>
-                  <Navbar />
-               </BrowserRouter>);
+        render(
+            <BrowserRouter>
+                <Navbar />
+            </BrowserRouter>
+        );
     });
 
     // -- Validate "ExcerTracker" link works.
