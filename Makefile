@@ -97,7 +97,7 @@ clean-all: clean clean-docker
 
 # Clean up build artifacts uses .gitignore.
 clean:
-	git clean -fdX
+	git clean -fdX -e "!.env*"
 
 docker-clean:
 	docker rmi ${CLIENT_TARGET} ${SERVER_TARGET} ${NGINX_TARGET}
